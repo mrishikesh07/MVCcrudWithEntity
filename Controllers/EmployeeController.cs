@@ -117,4 +117,32 @@ public class EmployeeController : Controller
             ViewData["DepartmentId"] = new SelectList(departments, "Id", "Name", emp.DepartmentId);
             return View(emp);
         }
+        
+    // GET: EmployeeController/Delete/5
+    public ActionResult Delete(int id)
+    {
+        var model = _employeeRepository.GetEmployee(id);
+        if(model == null)
+        return NotFound();
+
+        return View(model);    
+    }
+    
+    // Post: EmployeeController/Delete/5
+
+    [HttpPost]
+    [ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+
+    public ActionResult Deletedata(int id)
+    {
+         try
+        {
+            var model = _employeeRepository.Delete(id);
+            return RedirectToAction(nameof(Index));
+        }catch
+        {
+            return View();
+        }
+    } 
 }

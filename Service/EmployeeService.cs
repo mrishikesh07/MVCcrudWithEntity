@@ -14,16 +14,16 @@ public class EmployeeService:IEmployeeService
                 context.SaveChanges();
                 return employee;
             }
-            // public Employee? Delete(int Id)
-            // {
-            //     Employee? employee = context.Employee.Find(Id);
-            //     if (employee != null)
-            //     {
-            //         context.Employee.Remove(employee);
-            //         context.SaveChanges();
-            //     }
-            //     return employee;
-            // }
+            public Employee? Delete(int Id)
+            {
+                Employee? employee = context.Employee.Find(Id);
+                if (employee != null)
+                {
+                    context.Employee.Remove(employee);
+                    context.SaveChanges();
+                }
+                return employee;
+            }
         public IEnumerable<Department> GetAllDepartment()
         {
             return context.Department;
