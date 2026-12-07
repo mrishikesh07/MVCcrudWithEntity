@@ -1,0 +1,12 @@
+@using MVCcrudWithEntity
+@using System.Collections
+@* @model MVCcrudWithEntity.Service.SqlEmployeeService *@
+@model MVCcrudWithEntity.Service.EmployeeService
+@inject IEmployeeService context
+<ol>
+    @foreach(var empobj in context.GetAllEmployee())
+    {        
+        <li>@empobj.Name </li>
+        <li>@empobj.Email </li>
+    }
+</ol>
