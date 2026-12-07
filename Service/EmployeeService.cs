@@ -40,14 +40,24 @@ public class EmployeeService:IEmployeeService
 
                 return e;
             }
-        // public Employee Update(Employee employeeChanges)
-        //     {
-            
-        //         context.Entry(employeeChanges).State = EntityState.Modified;
-        //          context.Update(employeeChanges);
-        //         context.SaveChanges();
-        //         return employeeChanges;
-        //     }
-        
+
+    public Employee Update(Employee employeeChanges)
+    {
+        context.Entry(employeeChanges).State = EntityState.Detached;
+
+        context.Update(employeeChanges);
+        context.SaveChanges();
+        // throw new NotImplementedException();
+        return employeeChanges;
     }
+    // public Employee Update(Employee employeeChanges)
+    //     {
+
+    //         context.Entry(employeeChanges).State = EntityState.Modified;
+    //          context.Update(employeeChanges);
+    //         context.SaveChanges();
+    //         return employeeChanges;
+    //     }
+
+}
 

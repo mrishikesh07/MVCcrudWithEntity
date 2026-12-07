@@ -80,19 +80,41 @@ public class EmployeeController : Controller
         //     return View(employee);
         // }
     } 
-//     public ActionResult Edit(int id)
-//     {
-//         var model = _employeeRepository.GetEmployee(id);
+    public ActionResult Edit(int id)
+    {
+        var model = _employeeRepository.GetEmployee(id);
 
-//         if (model == null)
-//             throw new Exception();
+        if (model == null)
+            // throw new Exception();
+            return View("Errorpage", id);
 
-//         IEnumerable<Department> DepartmentName = _employeeRepository.GetAllDepartment();
+        // IEnumerable<Department> DepartmentName = _employeeRepository.GetAllDepartment();
+        var departments = _employeeRepository.GetAllDepartment();
+        ViewData["DepartmentId"] = new SelectList(departments, "Id", "Name", model.DepartmentId);
+        return View(model);
+    }
 
-//         ViewData["DepartmentId"] = new SelectList(DepartmentName, "Id", "Name", model.DepartmentId);
+    // POST: Employee/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(Employee emp)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _employeeRepository.Update(emp);
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error updating employee");
+                    ModelState.AddModelError("", "Unable to update. Try again.");
+                }
+            }
 
-//         return View(model);
-
-//     }
-
+            var departments = _employeeRepository.GetAllDepartment();
+            ViewData["DepartmentId"] = new SelectList(departments, "Id", "Name", emp.DepartmentId);
+            return View(emp);
+        }
 }
