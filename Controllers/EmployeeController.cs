@@ -58,26 +58,28 @@ public class EmployeeController : Controller
     }
     
 // POST: EmployeeController/Create
-    /*[HttpPost]
-    [ValidateAntiForgeryToken]
-    public ActionResult Create(Employee employee)
+    [HttpPost]
+    // [ValidateAntiForgeryToken]
+    public ActionResult Create(Employee employee ) // IFormCollection col)
     {
         IEnumerable<Department> DepartmentName = _employeeRepository.GetAllDepartment();
-        try
-        {
+       // try
+         //{
             if (ModelState.IsValid)
             {
                 var model = _employeeRepository.Add(employee);
                 return RedirectToAction(nameof(Index));
             }
            ViewData["DepartmentId"] = new SelectList(DepartmentName, "Id", "Name", employee.DepartmentId);
-            return View(employee);               
-        }
-        catch
-        {
-            return View(employee);
-        }
-    } */
+            ViewData["xyz"] = new SelectList(DepartmentName, "Id", "Name");
+           // return View(employee);  
+            return View();             
+        // }
+        // catch
+        // {
+        //     return View(employee);
+        // }
+    } 
 //     public ActionResult Edit(int id)
 //     {
 //         var model = _employeeRepository.GetEmployee(id);

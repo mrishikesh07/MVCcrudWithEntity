@@ -266,3 +266,4 @@ D:\ASP.NET WEB APP MVC ARC VScode\MVCcrudWithEntity\MVCcrudWithEntity\obj\Debug\
 D:\ASP.NET WEB APP MVC ARC VScode\MVCcrudWithEntity\MVCcrudWithEntity\obj\Debug\net11.0\MVCcrudWithEntity.pdb
 D:\ASP.NET WEB APP MVC ARC VScode\MVCcrudWithEntity\MVCcrudWithEntity\obj\Debug\net11.0\MVCcrudWithEntity.genruntimeconfig.cache
 D:\ASP.NET WEB APP MVC ARC VScode\MVCcrudWithEntity\MVCcrudWithEntity\obj\Debug\net11.0\ref\MVCcrudWithEntity.dll
+D:\ASP.NET WEB APP MVC ARC VScode\MVCcrudWithEntity\MVCcrudWithEntity\obj\Debug\net11.0\MVCcrudWithEntity.sourcelink.json
