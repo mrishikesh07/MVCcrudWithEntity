@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MVCcrudWithEntity")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1c5ac965274684ff07b72ba0b0b4bfb8b16e9f0a")]
 [assembly: System.Reflection.AssemblyProductAttribute("MVCcrudWithEntity")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MVCcrudWithEntity")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
